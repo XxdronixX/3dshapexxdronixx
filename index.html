@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>XxdronixX | Client GLB</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" type="image/png" href="./photo.png">
+<link rel="apple-touch-icon" href="./photo.png">
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" id="siteLogoBox">
+        <img src="./photo.png" alt="XxdronixX Logo">
+      </div>
+      <div>
+        <div class="brand-title"><span class="accent">XxdronixX</span> | Client GLB</div>
+        <div class="brand-sub"><span class="dot-live dot-warn" id="connDot"></span><span id="connStatus">Syncing...</span></div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-primary btn-sm" id="btnPickGallery" type="button">Extrair da Galeria</button>
+      <input type="file" id="galleryInput" accept="image/*" class="hide">
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1><span class="accent">XxdronixX</span> | Client GLB</h1>
+      <p>Escolha uma imagem da galeria, remova o fundo, aguarde 20s para gerar o modelo 3D em 360° e baixe em <strong>.glb</strong>.</p>
+    </div>
+    <div class="hero-links">
+      <button class="btn btn-ghost btn-sm" id="btnToggleSpin" type="button">360° Auto: ON</button>
+      <button class="btn btn-primary btn-sm" id="btnDownloadGlb" type="button" disabled>Baixar .GLB</button>
+    </div>
+  </section>
+
+  <section class="glb-panel">
+    <div class="status-bar" id="processStatus">Aguardando imagem da galeria...</div>
+    <div class="progress-wrap hide" id="progressWrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="viewer-box" id="viewerBox">
+      <div class="empty-state" id="viewerEmpty">Clique em <strong>Extrair da Galeria</strong> para começar.</div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>Histórico (Firebase)</h2>
+    <span class="count-pill" id="historyCount">0 itens</span>
+  </div>
+  <section class="grid" id="historyGrid">
+    <div class="empty-state">Nenhum modelo salvo ainda.</div>
+  </section>
+
+  <footer class="footer">
+    <div>Suporte: <a href="mailto:rodnrodn477@gmail.com">rodnrodn477@gmail.com</a></div>
+    <div>XxdronixX | Client GLB</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
